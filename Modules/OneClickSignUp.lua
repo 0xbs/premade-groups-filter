@@ -51,6 +51,19 @@ local function ShouldCancelApplication(resultID)
     return false
 end
 
+local function TryCancelOldestApplication(resultID, panel)
+    if not PremadeGroupsFilterSettings.cancelOldestApp
+        or not ShouldCancelApplication(resultID) then return false end
+
+    local oldestResultID = GetOldestApplicationResultID()
+    if oldestResultID == 0 then return false end
+
+    PGF.Logger:Debug("Canceling application "..oldestResultID)
+    C_LFGList.CancelApplication(oldestResultID) -- requires a hardware event
+    LFGListSearchPanel_UpdateButtonStatus(panel)
+    return true
+end
+
 PGF.clickToCancelFrames = {}
 
 hooksecurefunc("LFGListSearchEntry_OnEnter", function (self)
@@ -94,30 +107,40 @@ hooksecurefunc("LFGListSearchEntry_OnLeave", function (self)
     end
 end)
 
-hooksecurefunc("LFGListSearchEntry_OnClick", function (self, button)
-    if PGF.IsLFGRestricted() then return end
+local hookedSearchEntries = {}
+
+local function OnSearchEntryPreClick(self, button)
+    if button ~= "LeftButton" or PGF.IsLFGRestricted() then return end
+
+    local resultID = self.resultID
+    if not resultID then return end
     local panel = LFGListFrame.SearchPanel
 
-    if PremadeGroupsFilterSettings.cancelOldestApp and button ~= "RightButton" then
-        -- if we already have max applications pending, cancel oldest application before signing up
-        if ShouldCancelApplication(self.resultID) then
-            local oldestResultID = GetOldestApplicationResultID()
-            if oldestResultID > 0 then
-                PGF.Logger:Debug("Canceling application "..oldestResultID)
-                C_LFGList.CancelApplication(oldestResultID) -- required hardware event
-                LFGListSearchPanel_UpdateButtonStatus(panel)
-                return -- we cannot apply right now because we already used our hardware event for cancelation
-            end
-        end
-    end
+    -- Both actions need the hardware event before selecting a group refreshes the list.
+    -- A cancellation uses this click, so signing up needs another one.
+    if TryCancelOldestApplication(resultID, panel) then return end
 
-    if PremadeGroupsFilterSettings.oneClickSignUp and button ~= "RightButton"
-            and LFGListSearchPanelUtil_CanSelectResult(self.resultID) and panel.SignUpButton:IsEnabled() then
-        if panel.selectedResult ~= self.resultID then
-            LFGListSearchPanel_SelectResult(panel, self.resultID)
-        end
+    if not PremadeGroupsFilterSettings.oneClickSignUp
+        or not LFGListSearchPanelUtil_CanSelectResult(resultID) then return end
+
+    local signUpButton = panel.SignUpButton
+    -- Blizzard sets this tooltip only when a selection is the sole missing requirement.
+    -- Ideally we could just call a function, but this is mixed into LFGListSearchPanel_UpdateButtonStatus.
+    -- This behavior might break in the future, but copying all checks might break or cause intended effects as well.
+    local waitingForSelection = not panel.selectedResult and signUpButton.tooltip == LFG_LIST_SELECT_A_SEARCH_RESULT
+    if not signUpButton:IsEnabled() and not waitingForSelection then return end
+
+    if panel.selectedResult == resultID then
         LFGListSearchPanel_SignUp(panel)
+    else
+        LFGListApplicationDialog_Show(LFGListApplicationDialog, resultID)
     end
+end
+
+hooksecurefunc("LFGListSearchEntry_Update", function(self)
+    if hookedSearchEntries[self] then return end
+    self:HookScript("PreClick", OnSearchEntryPreClick)
+    hookedSearchEntries[self] = true
 end)
 
 -- need to hook the show event directly as we might have overwritten LFGListApplicationDialog_Show
