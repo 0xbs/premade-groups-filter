@@ -50,6 +50,16 @@ local CMID_MAP = {
     [250] = { order = 7, activityGroupID = 139, keyword = "tos" }, -- Temple of Sethraliss (Battle for Azeroth)
     [249] = { order = 8, activityGroupID = 141, keyword = "kr"  }, -- Kings' Rest (Battle for Azeroth)
 
+    -- Midnight Season 3
+    [593] = { order = 1, activityGroupID = 435, keyword = "ts"   }, -- Thraegar's Stand
+    [560] = { order = 2, activityGroupID = 400, keyword = "mai"  }, -- Maisara Caverns
+    [558] = { order = 3, activityGroupID = 399, keyword = "mt"   }, -- Magisters' Terrace
+    [541] = { order = 4, activityGroupID =  58, keyword = "sc"   }, -- The Stonecore (Cataclysm)
+    [403] = { order = 5, activityGroupID = 309, keyword = "uld"  }, -- Uldaman: Legacy of Tyr (Dragonflight)
+    [380] = { order = 6, activityGroupID = 263, keyword = "sd"   }, -- Sanguine Depths (Shadowlands)
+    [251] = { order = 7, activityGroupID = 138, keyword = "undr" }, -- The Underrot (Battle for Azeroth)
+    [169] = { order = 8, activityGroupID =   7, keyword = "id"   }, -- Iron Docks (Warlords of Draenor)
+
     -- cmID can be found here as column ID: https://wago.tools/db2/MapChallengeMode?page=1&sort[ID]=desc
 }
 setmetatable(CMID_MAP, { __index = function() return { order = 0, keyword = "true" } end })
