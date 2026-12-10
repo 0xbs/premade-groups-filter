@@ -696,12 +696,23 @@ C.ACTIVITY = {
     [1955] = { difficulty = 1, category =   3, mapID = 3004, cmID =   0 }, -- The Venomous Abyss (Normal)
     [1956] = { difficulty = 2, category =   3, mapID = 3004, cmID =   0 }, -- The Venomous Abyss (Heroic)
     [1957] = { difficulty = 3, category =   3, mapID = 3004, cmID =   0 }, -- The Venomous Abyss (Mythic)
+    [1961] = { difficulty = 1, category =   3, mapID = 3051, cmID =   0 }, -- [PH] Assault on the Worldsoul (Normal)
+    [1962] = { difficulty = 2, category =   3, mapID = 3051, cmID =   0 }, -- [PH] Assault on the Worldsoul (Heroic)
+    [1963] = { difficulty = 3, category =   3, mapID = 3051, cmID =   0 }, -- [PH] Assault on the Worldsoul (Mythic)
     [1975] = { difficulty = 1, category =   3, mapID = 3095, cmID =   0 }, -- The Unbinding of Kith'ix (Normal)
     [1976] = { difficulty = 2, category =   3, mapID = 3095, cmID =   0 }, -- The Unbinding of Kith'ix (Heroic)
     [1977] = { difficulty = 3, category =   3, mapID = 3095, cmID =   0 }, -- The Unbinding of Kith'ix (Mythic)
     [2003] = { difficulty = 1, category =   3, mapID = 2987, cmID =   0 }, -- The Tidebound Grotto (Normal)
     [2004] = { difficulty = 2, category =   3, mapID = 2987, cmID =   0 }, -- The Tidebound Grotto (Heroic)
     [2005] = { difficulty = 3, category =   3, mapID = 2987, cmID =   0 }, -- The Tidebound Grotto (Mythic)
+    [2045] = { difficulty = 1, category =   2, mapID = 3062, cmID =   0 }, -- Thraegar's Stand (Normal)
+    [2046] = { difficulty = 2, category =   2, mapID = 3062, cmID =   0 }, -- Thraegar's Stand (Heroic)
+    [2047] = { difficulty = 3, category =   2, mapID = 3062, cmID =   0 }, -- Thraegar's Stand (Mythic)
+    [2048] = { difficulty = 4, category =   2, mapID = 3062, cmID = 593 }, -- Thraegar's Stand (Mythic Keystone)
+    [2049] = { difficulty = 3, category =   2, mapID =  725, cmID =   0 }, -- The Stonecore (Mythic)
+    [2050] = { difficulty = 1, category =   3, mapID = 3086, cmID =   0 }, -- The Gearhold (Normal)
+    [2051] = { difficulty = 2, category =   3, mapID = 3086, cmID =   0 }, -- The Gearhold (Heroic)
+    [2052] = { difficulty = 3, category =   3, mapID = 3086, cmID =   0 }, -- The Gearhold (Mythic)
 }
 
 -- Return a default set if activity not found
