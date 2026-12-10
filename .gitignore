@@ -1,5 +1,6 @@
 .idea
 .bin
+.dev
 *.iml
 .emmyrc.json
 mise.toml
