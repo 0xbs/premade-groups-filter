@@ -479,6 +479,8 @@ function PGF.FilterSearchResults()
     -- exit early before tainting any variables if disabled or restricted
     if PGF.IsLFGRestricted() then return end
     if not PGF.Dialog:GetEnabled() then return end
+    -- The initial update runs before Blizzard sets auto-create mode and can still contain old results.
+    if LFGListFrame.SearchPanel.searching then return end
     if not PGF.currentSearchResults or #PGF.currentSearchResults == 0 then return end
 
     local copy = PGF.Table_Copy_Shallow(PGF.currentSearchResults)

@@ -168,7 +168,7 @@ function PGFDialog:Toggle()
     local isSearchPanelVisible = PVEFrame:IsVisible()
             and LFGListFrame.activePanel == LFGListFrame.SearchPanel
             and LFGListFrame.SearchPanel:IsVisible()
-    if isSearchPanelVisible and self.activeState and self.activeState.enabled then
+    if isSearchPanelVisible and self:GetEnabled() then
         self:Show()
     else
         self:Hide()
@@ -223,7 +223,13 @@ function PGFDialog:GetState(id)
     return PremadeGroupsFilterState[id]
 end
 
+function PGFDialog:IsAutoCreateMode()
+    return PGF.IsRetail() and LFGListEntryCreation_IsAutoCreateMode(LFGListFrame.EntryCreation)
+end
+
 function PGFDialog:GetEnabled()
+    -- Rebuilding the results can taint Blizzard's Start Group button for quests and scenarios.
+    if self:IsAutoCreateMode() then return false end
     return self.activeState and self.activeState.enabled or false
 end
 

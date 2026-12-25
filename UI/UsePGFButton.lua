@@ -67,6 +67,16 @@ function UsePGFButton:UpdateChecked()
 end
 
 hooksecurefunc("LFGListSearchPanel_SetCategory", function () UsePGFButton:UpdateChecked() end) -- works if loaded after PGFDialog
+if PGF.IsRetail() then
+    -- Blizzard sets auto-create mode after opening the search panel and clears it when the search changes.
+    hooksecurefunc("LFGListEntryCreation_SetAutoCreateDataInternal", function ()
+        local showButton = not PGF.Dialog:IsAutoCreateMode()
+        if UsePGFButton:IsShown() == showButton then return end
+        UsePGFButton:SetShown(showButton)
+        UsePGFButton:UpdateChecked()
+        PGF.Dialog:Toggle()
+    end)
+end
 --hooksecurefunc("LFGListFrame_SetActivePanel", function () UsePGFButton:OnShow() end)
 --hooksecurefunc("PVEFrame_ShowFrame", function () UsePGFButton:OnShow() end)
 --PVEFrame:HookScript("OnShow", function () UsePGFButton:OnShow() end)
